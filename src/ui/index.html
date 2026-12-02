@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f5f1">
+    <title>Handoff</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="bar">
+        <div class="brand"><span class="mark" aria-hidden="true"></span>Handoff</div>
+        <nav aria-label="Workspace">
+          <button id="send-tab" aria-current="page" type="button">Send</button>
+          <button id="inbox-tab" type="button">Inbox</button>
+        </nav>
+        <div class="machine"><span class="machine-dot" aria-hidden="true"></span><span id="machine-name">This machine</span></div>
+      </div>
+    </header>
+    <main class="shell">
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+      <section id="send-view">
+        <div id="compose">
+          <div class="heading">
+            <h1>Send a handoff</h1>
+            <p>Pick up your Git work on another computer.</p>
+          </div>
+          <div class="layout">
+            <section class="panel">
+              <form id="project-form">
+                <label class="label" for="project-directory">Project folder</label>
+                <div class="project-input">
+                  <input id="project-directory" placeholder="/path/to/project" spellcheck="false" required>
+                  <button class="button" type="submit">Inspect project</button>
+                </div>
+              </form>
+              <div id="project-content" hidden>
+                <div class="project-summary">
+                  <div><h2 id="project-name"></h2><div class="meta" id="project-revision"></div></div>
+                  <span class="meta" id="project-count"></span>
+                </div>
+                <ul id="project-files" class="files" aria-label="Project changes"></ul>
+                <p id="project-clean" class="empty" hidden>This working copy has no file changes.</p>
+              </div>
+              <p id="project-placeholder" class="empty">Inspect a Git folder to see its branch and files.</p>
+            </section>
+            <section class="panel context">
+              <h2>Resume with context</h2>
+              <div class="field">
+                <label class="label" for="note">Note <span>optional</span></label>
+                <textarea id="note" rows="3" maxlength="4000" placeholder="What should happen next?"></textarea>
+              </div>
+              <div class="field">
+                <label class="label" for="test-command">Test command <span>optional</span></label>
+                <input id="test-command" spellcheck="false" maxlength="1200" placeholder="npm test">
+              </div>
+              <button id="prepare" class="button primary full" type="button" disabled>Review handoff <span aria-hidden="true">→</span></button>
+            </section>
+          </div>
+        </div>
+
+        <div id="review" hidden>
+          <div class="heading">
+            <button id="back-compose" class="back" type="button">← Back to project</button>
+            <h1>Review handoff</h1>
+            <p>Check the files before sharing.</p>
+          </div>
+          <div class="layout">
+            <section id="draft-details" class="panel"></section>
+            <section class="panel context">
+              <h2>Destination</h2>
+              <div id="device-picker" class="field" hidden>
+                <label class="label" for="device">Computer</label>
+                <select id="device"></select>
+                <div id="device-target" class="meta"></div>
+              </div>
+              <div class="actions stack">
+                <button id="send-draft" class="button primary full" type="button" hidden>Send</button>
+                <a id="download" class="button full" download>Download file</a>
+              </div>
+              <details id="device-details">
+                <summary>Add an SSH device</summary>
+                <form id="device-form">
+                  <div class="field">
+                    <label class="label" for="device-name">Device name</label>
+                    <input id="device-name" maxlength="80" placeholder="Mac mini" required>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="ssh-target">SSH alias or host</label>
+                    <input id="ssh-target" spellcheck="false" placeholder="mac-mini" maxlength="255" required>
+                  </div>
+                  <button class="button" type="submit">Save device</button>
+                </form>
+              </details>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section id="inbox-view" hidden>
+        <div id="inbox-list-view">
+          <div class="heading heading-actions">
+            <div><h1>Inbox</h1><p>Review a handoff and restore it into a new folder.</p></div>
+            <div class="actions">
+              <button id="refresh" class="button" type="button">Refresh</button>
+              <button id="choose-file" class="button primary" type="button">Import file</button>
+              <input id="import-file" type="file" accept=".handoff,application/octet-stream" hidden>
+            </div>
+          </div>
+          <section class="panel inbox-panel">
+            <ul id="inbox-items" class="inbox-items" aria-label="Incoming handoffs"></ul>
+            <div id="inbox-empty" class="empty inbox-empty">
+              <h2>No handoffs yet</h2>
+              <p>Send one to this computer over SSH or import a <code>.handoff</code> file.</p>
+            </div>
+          </section>
+        </div>
+        <div id="receive" hidden>
+          <div class="heading">
+            <button id="back-inbox" class="back" type="button">← Back to inbox</button>
+            <h1>Restore handoff</h1>
+            <p>Review the project and choose where to continue.</p>
+          </div>
+          <div class="layout">
+            <section id="received-details" class="panel"></section>
+            <section class="panel context">
+              <h2 id="receive-heading">New working folder</h2>
+              <form id="restore-form">
+                <div class="field">
+                  <label class="label" for="restore-directory">Folder path</label>
+                  <input id="restore-directory" spellcheck="false" required>
+                  <span class="meta">Use a new folder inside an existing directory.</span>
+                </div>
+                <button class="button primary full" type="submit">Restore working copy</button>
+              </form>
+              <div id="restored" hidden></div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

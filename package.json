@@ -1,0 +1,16 @@
+{
+  "name": "git-handoff",
+  "version": "0.1.0",
+  "description": "Pick up unfinished Git work on another computer.",
+  "type": "module",
+  "bin": { "handoff": "./src/cli.js" },
+  "files": ["src", "LICENSE", "README.md"],
+  "engines": { "node": ">=22" },
+  "os": ["darwin", "linux"],
+  "scripts": { "start": "node src/cli.js", "test": "node --test test/*.test.js" },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/opethlike/git-handoff.git"
+  }
+}
